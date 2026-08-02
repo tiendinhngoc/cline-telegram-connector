@@ -1,0 +1,6 @@
+[Unit]
+Description=Cline Telegram connector watchdog (restart on hub restart / bridge failure)
+
+[Service]
+Type=oneshot
+ExecStart=%h/bin/cline-tg-watchdog.sh

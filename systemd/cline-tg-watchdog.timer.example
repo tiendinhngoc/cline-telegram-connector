@@ -1,0 +1,10 @@
+[Unit]
+Description=Run cline-tg-watchdog every 2 min
+
+[Timer]
+OnBootSec=90
+OnUnitActiveSec=120
+Unit=cline-tg-watchdog.service
+
+[Install]
+WantedBy=timers.target

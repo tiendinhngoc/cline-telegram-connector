@@ -1,0 +1,14 @@
+# Cline Telegram bot config
+# Copy to: ~/.config/cline-telegram.conf  →  chmod 600  (CONTAINS SECRETS — never commit)
+# Or auto-generate with: scripts/cline-setup.sh <RUNNER_BOT_TOKEN>
+
+# Runner bot token — the bot that RECEIVES task messages (create via @BotFather).
+# Use a DEDICATED bot, separate from any notify/ask bot (they would race getUpdates).
+RUNNER_BOT_TOKEN=""
+
+# Your Telegram numeric user ID — ONLY this account may control Cline.
+# Find it via @userinfobot, or let cline-setup.sh detect it.
+RUNNER_ALLOWED_USER_ID=""
+
+# Working directory for Cline sessions started from Telegram.
+RUNNER_CWD="${RUNNER_CWD:-$HOME}"

@@ -1,0 +1,19 @@
+[Unit]
+Description=Cline Telegram connector (start Cline from your phone)
+After=network-online.target cline-hub.service
+Wants=cline-hub.service network-online.target
+
+[Service]
+Type=simple
+# Make sure the user-level npm global bin dir is on PATH for the `cline` wrapper.
+Environment=PATH=%h/.npm-global/bin:/usr/local/bin:/usr/bin:/bin
+# Strip env inherited from a parent Cline session, otherwise the new `cline`
+# tries to start ANOTHER hub -> EADDRINUSE / hub-generation mismatch.
+Environment=CLINE_RUN_AS_HUB_DAEMON=
+Environment=CLINE_NO_INTERACTIVE=
+ExecStart=%h/bin/cline-tg-connect.sh
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

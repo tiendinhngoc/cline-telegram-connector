@@ -1,0 +1,18 @@
+# secrets
+config/cline-telegram.conf
+*.token
+*.secret
+
+# runtime
+.cline/
+*.db
+
+# logs
+*.log
+
+# system state
+/tmp/cline*
+
+# local backups
+*.bak
+*.bak-*

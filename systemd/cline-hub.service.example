@@ -1,0 +1,22 @@
+[Unit]
+Description=Cline hub daemon (always-on; serves all Cline sessions)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Standalone hub daemon; every Cline session (interactive, connector, --zen)
+# discovers and reuses THIS hub via the lockfile ~/.cline/data/locks/hub/production.json.
+Environment=CLINE_RUN_AS_HUB_DAEMON=1
+Environment=CLINE_NO_INTERACTIVE=1
+Environment=CLINE_BUILD_ENV=production
+# Remove the previous hub generation's lockfile if its pid is dead (prevents boot race).
+ExecStartPre=%h/bin/cline-hub-preclean.sh
+# __CLINE_BIN__ is replaced by install.sh with the detected cline binary path.
+# IMPORTANT: use the SAME cline version for hub and connector (mixed versions cause auth desync).
+ExecStart=__CLINE_BIN__ --cline-hub-daemon --cwd %h
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
